@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MK Firma Sprzątająca — Profesjonalne Sprzątanie Elbląg</title>
+  
+  <!-- Preconnect and Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* -------------------------------------------------------------------------
+       DESIGN TOKENS & VARIABLES
+       ------------------------------------------------------------------------- */
+    :root {
+      --ivory: #fdfaf4;
+      --champagne: #f8f3e8;
+      --blush: #fff9f5;
+      --charcoal: #1c1f1a;
+      --charcoal-deep: #161914;
+      --gold: #c9a84c;
+      --gold-light: #dfc06a;
+      --gold-ghost: rgba(201,168,76,0.12);
+      --sage: #8aaa7e;
+      --sage-dark: #4a7a3e;
+      --text: #1c1f1a;
+      --text-mid: #4a4a3a;
+      --text-muted: #8a8a7a;
+      --white-warm: #fdfaf4;
+
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Jost', sans-serif;
+    }
+
+    /* -------------------------------------------------------------------------
+       BASE RESET & UNIVERSAL
+       ------------------------------------------------------------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--ivory);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.8;
+    }
+
+    button, a {
+      font-family: var(--font-sans);
+      text-decoration: none;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    /* Global Typography Clamping */
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      color: var(--charcoal);
+    }
+
+    p {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      color: var(--text-mid);
+    }
+
+    /* Selection Color */
+    ::selection {
+      background-color: var(--gold-ghost);
+      color: var(--charcoal);
+    }
+
+    /* -------------------------------------------------------------------------
+       LAYOUT SYSTEM: SECTIONS & SPACING
+       ------------------------------------------------------------------------- */
+    section {
+      position: relative;
+      padding: 9rem 2rem;
+      width: 100%;
+      min-height: auto;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Alternating Background Colors */
+    .bg-ivory {
+      background-color: var(--ivory);
+    }
+
+    .bg-champagne {
+      background-color: var(--champagne);
+    }
+
+    .bg-charcoal {
+      background-color: var(--charcoal);
+      color: var(--ivory);
+    }
+
+    .bg-charcoal-deep {
+      background-color: var(--charcoal-deep);
+      color: var(--ivory);
+    }
+
+    /* Whisper thin rules */
+    .hairline-full {
+      width: 100%;
+      height: 1px;
+      background-color: rgba(201, 168, 76, 0.25);
+    }
+
+    .hairline-short {
+      width: 120px;
+      height: 1px;
+      background-color: var(--gold);
+      margin: 2.5rem auto;
+    }
+
+    /* Section labels */
+    .section-label {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display-flex: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* -------------------------------------------------------------------------
+       DECORATIVE ORNAMENTS
+       ------------------------------------------------------------------------- */
+    .ornament-leaf {
+      display: block;
+      color: var(--gold);
+      font-size: 1.1rem;
+      text-align: center;
+      margin: 2rem auto;
+      user-select: none;
+    }
+
+    /* Dot Grid Texture (CSS Only) */
+    .dot-grid {
+      background-image: radial-gradient(#e8e2d4 1.2px, transparent 1.2px);
+      background-size: 32px 32px;
+    }
+
+    /* Dark Section Noise Pattern */
+    .velvet-noise {
+      background-image: repeating-radial-gradient(rgba(201, 168, 76, 0.04) 0px, transparent 1px, transparent 20px);
+      background-size: 20px 20px;
+    }
+
+    /* -------------------------------------------------------------------------
+       BOTANICAL SVG & CSS ANIMATIONS
+       ------------------------------------------------------------------------- */
+    @keyframes slowFloat {
+      0% {
+        transform: translateY(-8px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(8px) rotate(1.5deg);
+      }
+      100% {
+        transform: translateY(-8px) rotate(0deg);
+      }
+    }
+
+    @keyframes slowFloatReverse {
+      0% {
+        transform: translateY(8px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-8px) rotate(-1.5deg);
+      }
+      100% {
+        transform: translateY(8px) rotate(0deg);
+      }
+    }
+
+    .botanical-a {
+      position: absolute;
+      top: -5%;
+      right: -10%;
+      width: clamp(250px, 35vw, 480px);
+      height: auto;
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: 1;
+      animation: slowFloat 7s ease-in-out infinite alternate;
+    }
+
+    .botanical-b {
+      display: inline-block;
+      width: 80px;
+      height: 80px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .botanical-c {
+      display: inline-block;
+      width: 24px;
+      height: 32px;
+      color: var(--sage);
+      opacity: 0.7;
+    }
+
+    .botanical-d {
+      position: absolute;
+      bottom: -8%;
+      left: -10%;
+      width: clamp(200px, 25vw, 360px);
+      height: auto;
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: 1;
+      animation: slowFloatReverse 9s ease-in-out infinite alternate;
+      animation-delay: -3s;
+    }
+
+    .botanical-contact {
+      position: absolute;
+      top: 5%;
+      right: -5%;
+      width: clamp(300px, 35vw, 420px);
+      height: auto;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Glacially slow rising fade-in */
+    .fade-in-element {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 1.3s cubic-bezier(0.25, 0.1, 0.25, 1), transform 1.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      will-change: opacity, transform;
+    }
+
+    .fade-in-element.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Staggered delay helpers */
+    .delay-100 { transition-delay: 0.1s; }
+    .delay-200 { transition-delay: 0.2s; }
+    .delay-300 { transition-delay: 0.3s; }
+    .delay-400 { transition-delay: 0.4s; }
+    .delay-500 { transition-delay: 0.5s; }
+
+    /* -------------------------------------------------------------------------
+       EPONYMOUS MK MONOGRAM
+       ------------------------------------------------------------------------- */
+    .mk-monogram-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .monogram-mark {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 2.22rem;
+      letter-spacing: -0.05em;
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 48px;
+    }
+
+    .monogram-divider {
+      width: 1px;
+      height: 28px;
+      background-color: rgba(201, 168, 76, 0.4);
+      margin: 0 0.5rem;
+    }
+
+    .monogram-text-wrapper {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .monogram-brand {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 0.58rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      line-height: 1.2;
+    }
+
+    .monogram-city {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 0.48rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    /* Oval Border Header Logo Version */
+    .monogram-oval-hero {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      padding: 1.5rem 2.5rem;
+      margin-bottom: 2rem;
+      background-color: rgba(253, 250, 244, 0.5);
+      backdrop-filter: blur(4px);
+    }
+
+    .oval-letters {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      color: var(--gold);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      display: flex;
+      align-items: center;
+    }
+
+    .oval-divider {
+      width: 1px;
+      height: 45px;
+      background-color: rgba(201, 168, 76, 0.45);
+      margin: 0 0.8rem;
+    }
+
+    .oval-label {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 0.62rem;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-top: 0.4rem;
+      text-align: center;
+    }
+
+    /* -------------------------------------------------------------------------
+       NAVBAR / HEADER
+       ------------------------------------------------------------------------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5.5rem;
+      background-color: rgba(253, 250, 244, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,168,76,0.18);
+      z-index: 1000;
+      transition: box-shadow 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    header.scrolled {
+      box-shadow: 0 4px 30px rgba(28,31,26,0.05);
+    }
+
+    .nav-container {
+      max-width: 1300px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 3.2rem;
+    }
+
+    .nav-item {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    .nav-item:hover {
+      color: var(--gold);
+    }
+
+    .nav-item:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* Mobile Hamburger Trigger */
+    .menu-trigger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 26px;
+      height: 15px;
+      z-index: 1100;
+    }
+
+    .menu-trigger span {
+      display: block;
+      width: 100%;
+      height: 1px;
+      background-color: var(--charcoal);
+      transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    /* Hamburger Active State */
+    .menu-trigger.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .menu-trigger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-trigger.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile Fullscreen Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background-color: var(--ivory);
+      z-index: 1050;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-30px);
+      transition: opacity 0.6s cubic-bezier(0.25, 0.1, 0.25, 1),
+                  visibility 0.6s cubic-bezier(0.25, 0.1, 0.25, 1),
+                  transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    .mobile-menu.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .mobile-menu-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .mobile-menu-links .nav-item {
+      font-size: 1.15rem;
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: 0.05em;
+    }
+
+    /* -------------------------------------------------------------------------
+       SHARP LUXURY BUTTONS & CTAs
+       ------------------------------------------------------------------------- */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .btn-solid {
+      background-color: var(--gold);
+      color: var(--charcoal-deep);
+      border: 1px solid var(--gold);
+      padding: 1.1rem 2.8rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    .btn-solid:hover {
+      background-color: transparent;
+      color: var(--gold);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 1.1rem 2.8rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      background-color: transparent;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--gold);
+      color: var(--charcoal-deep);
+    }
+
+    /* Secondary Light Buttons */
+    .btn-outline-dark {
+      border: 1px solid var(--charcoal);
+      color: var(--charcoal);
+      padding: 1rem 2.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .btn-outline-dark:hover {
+      background-color: var(--charcoal);
+      color: var(--ivory);
+    }
+
+    /* Interactive Facebook CTA button */
+    .btn-facebook {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 1rem 2.2rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 1.5rem;
+    }
+
+    .btn-facebook:hover {
+      background-color: var(--gold);
+      color: var(--charcoal);
+    }
+
+    .eco-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 0.85rem;
+      color: var(--sage-dark);
+      margin-top: 3rem;
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(138, 170, 126, 0.25);
+      background-color: rgba(138, 170, 126, 0.05);
+    }
+
+    /* -------------------------------------------------------------------------
+       SECTION 1: HERO
+       ------------------------------------------------------------------------- */
+    .hero-layout {
+      min-height: calc(100vh - 5.5rem);
+      display: flex;
+      align-items: center;
+      padding-top: 3.5rem;
+      padding-bottom: 5.5rem;
+    }
+
+    .hero-content {
+      max-width: 65%;
+    }
+
+    .hero-title {
+      font-size: clamp(3.2rem, 8vw, 6.8rem);
+      line-height: 1.05;
+      color: var(--charcoal);
+      margin-bottom: 2rem;
+    }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-subtext {
+      font-size: 1.1rem;
+      max-width: 580px;
+      line-height: 1.9;
+      color: var(--text-mid);
+    }
+
+    /* -------------------------------------------------------------------------
+       SECTION 2: O MNIE (ABOUT ME)
+       ------------------------------------------------------------------------- */
+    .omnie-grid {
+      display: grid;
+      grid-template-columns: 45% 55%;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    /* Left typographic watermark column */
+    .omnie-watermark {
+      position: relative;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .watermark-text {
+      position: absolute;
+      font-family: var(--font-serif);
+      font-size: 14rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--gold);
+      opacity: 0.09;
+      line-height: 0.8;
+      user-select: none;
+    }
+
+    .watermark-m {
+      top: 5%;
+      left: 10%;
+    }
+
+    .watermark-k {
+      bottom: 5%;
+      right: 15%;
+    }
+
+    /* Framed box absolute container */
+    .framed-box {
+      border: 1px solid var(--gold);
+      width: 280px;
+      height: 330px;
+      z-index: 5;
+      background-color: var(--champagne);
+      padding: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 10px 40px rgba(28, 31, 26, 0.02);
+    }
+
+    .framed-box .city {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--text-mid);
+      margin-top: 0.8rem;
+    }
+
+    .framed-box .name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-top: 0.6rem;
+    }
+
+    .framed-box .subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    /* Right text column */
+    .omnie-text-col .section-headline {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.25;
+      margin-bottom: 2rem;
+    }
+
+    .omnie-text-col .body-text {
+      font-size: 1rem;
+      line-height: 1.95;
+      color: var(--text-mid);
+      margin-bottom: 3rem;
+    }
+
+    /* Delicate feature rows */
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feature-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.22);
+    }
+
+    .feature-row:last-child {
+      border-bottom: none;
+    }
+
+    .feature-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .feature-content h4 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--charcoal);
+      margin-bottom: 0.4rem;
+      font-weight: 400;
+    }
+
+    .feature-content p {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    /* -------------------------------------------------------------------------
+       SECTION 3: USŁUGI (SERVICES)
+       ------------------------------------------------------------------------- */
+    .services-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 5.5rem auto;
+    }
+
+    .services-header h2 {
+      font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+      margin-bottom: 1rem;
+    }
+
+    .services-header p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px dotted rgba(201,168,76,0.25);
+    }
+
+    /* Horizontal service row layout */
+    .service-item {
+      display: grid;
+      grid-template-columns: 80px 1fr 60px;
+      align-items: center;
+      padding: 2.2rem 0.5rem;
+      border-bottom: 1px dotted rgba(201,168,76,0.3);
+      position: relative;
+    }
+
+    .service-num-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .service-indicator {
+      width: 2px;
+      height: 40px;
+      background-color: var(--gold);
+    }
+
+    .service-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .service-main h3 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 1.32rem;
+      color: var(--charcoal);
+      margin-bottom: 0.35rem;
+    }
+
+    .service-main p {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    .service-botanical {
+      justify-self: end;
+      color: var(--sage);
+    }
+
+    .services-badge-wrapper {
+      text-align: center;
+      margin-top: 4.5rem;
+    }
+
+    /* -------------------------------------------------------------------------
+       SECTION 4: CENNIK / WYCENA (PRICING TEASER)
+       ------------------------------------------------------------------------- */
+    .pricing-teaser {
+      max-width: 750px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .pricing-teaser h2 {
+      font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+      margin-bottom: 1.8rem;
+    }
+
+    .pricing-teaser .teaser-text {
+      font-size: 1.05rem;
+      line-height: 2;
+      color: var(--text-mid);
+      font-family: var(--font-serif);
+      font-style: italic;
+      margin-bottom: 3.5rem;
+    }
+
+    /* Centered contact strip horizontal */
+    .pricing-contact-channels {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+
+    .channel-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .channel-title {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .channel-value-tel {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    .channel-value-tel:hover {
+      color: var(--gold-light);
+    }
+
+    .channel-value-mail {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--text-mid);
+    }
+
+    .channel-value-mail:hover {
+      color: var(--gold);
+    }
+
+    /* -------------------------------------------------------------------------
+       SECTION 5: KONTAKT (CONTACT)
+       ------------------------------------------------------------------------- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 50% 50%;
+      gap: 5.5rem;
+      align-items: start;
+    }
+
+    /* Left detail side */
+    .contact-info .section-headline {
+      font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+      color: var(--ivory);
+      margin-bottom: 1rem;
+    }
+
+    .contact-info .subtext {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: rgba(253, 250, 244, 0.6);
+      font-size: 1.1rem;
+      margin-bottom: 4rem;
+    }
+
+    /* Compact list detail fields */
+    .contact-details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      margin-bottom: 4.5rem;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-label {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .phone-highlight-1 {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 2.6rem;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .phone-highlight-2 {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.95rem;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    .phone-highlight-1:hover,
+    .phone-highlight-2:hover {
+      color: var(--gold-light);
+    }
+
+    .mail-value {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 1.1rem;
+      color: rgba(253, 250, 244, 0.95);
+    }
+
+    .mail-value:hover {
+      color: var(--gold);
+    }
+
+    .address-value {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      color: rgba(253, 250, 244, 0.6);
+      font-size: 0.95rem;
+    }
+
+    /* Right side panels */
+    .contact-panels {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .framed-summary-box {
+      border: 1px solid var(--gold);
+      padding: 2.5rem;
+      background-color: rgba(28, 31, 26, 0.5);
+      backdrop-filter: blur(8px);
+    }
+
+    .framed-summary-box h3 {
+      font-size: 1.45rem;
+      color: var(--ivory);
+      margin-bottom: 1.5rem;
+    }
+
+    .framed-summary-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .framed-summary-box li {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: rgba(253, 250, 244, 0.75);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .framed-summary-box .city-signature {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--gold);
+      margin-top: 1.8rem;
+      font-size: 1.1rem;
+    }
+
+    /* Dark/sepia map overlay */
+    .map-wrapper {
+      width: 100%;
+      height: 250px;
+      border: 1px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Map warm custom sepia dark theme styling */
+    .map-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: sepia(0.35) saturate(0.65) brightness(0.68) contrast(1.1) hue-rotate(12deg);
+    }
+
+    /* -------------------------------------------------------------------------
+       FOOTER
+       ------------------------------------------------------------------------- */
+    footer {
+      padding: 6rem 2rem;
+      border-top: 1px solid rgba(201,168,76,0.18);
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-monogram-container {
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-links {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: rgba(253, 250, 244, 0.55);
+      margin-bottom: 1.8rem;
+    }
+
+    .footer-social-link {
+      font-family: var(--font-sans);
+      color: var(--gold);
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 2.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-social-link:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-ornament {
+      color: var(--gold);
+      opacity: 0.65;
+      margin-bottom: 2rem;
+    }
+
+    .footer-copyright {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: rgba(253, 250, 244, 0.25);
+    }
+
+    /* -------------------------------------------------------------------------
+       RESPONSIVE ADAPTATIONS
+       ------------------------------------------------------------------------- */
+    @media (max-width: 1024px) {
+      .hero-content {
+        max-width: 85%;
+      }
+      .omnie-grid, .contact-grid {
+        grid-template-columns: 100%;
+        gap: 4.5rem;
+      }
+      .omnie-watermark {
+        height: 330px;
+        order: 2; /* Move the watermark card below text on mobile for better text hierarchy */
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 6rem 1.5rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .menu-trigger {
+        display: flex;
+      }
+      .hero-title {
+        margin-bottom: 1.5rem;
+      }
+      .hero-content {
+        max-width: 100%;
+      }
+      .btn-group {
+        flex-direction: column;
+        width: 100%;
+      }
+      .btn-solid, .btn-outline {
+        width: 100%;
+        text-align: center;
+      }
+      .service-item {
+        grid-template-columns: 50px 1fr;
+        padding: 1.8rem 0;
+      }
+      .service-botanical {
+        display: none;
+      }
+      .pricing-contact-channels {
+        flex-direction: column;
+        gap: 2rem;
+      }
+    }
+
+    /* PREFERS REDUCED MOTION */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0s !important;
+        scroll-behavior: auto !important;
+      }
+      .botanical-a, .botanical-d {
+        animation: none !important;
+      }
+      .fade-in-element {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-ivory">
+
+  <!-- -------------------------------------------------------------------------
+       NAVIGATION HEADER
+       ------------------------------------------------------------------------- -->
+  <header id="header">
+    <div class="nav-container">
+      
+      <!-- Logo Monogram -->
+      <a href="#" class="mk-monogram-nav" aria-label="MK Firma Sprzątająca strona główna">
+        <span class="monogram-mark">
+          M<span class="monogram-divider"></span>K
+        </span>
+        <div class="monogram-text-wrapper">
+          <span class="monogram-brand">Firma Sprzątająca</span>
+          <span class="monogram-city">Elbląg</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="nav-links" aria-label="Menu główne">
+        <a href="#o-mnie" class="nav-item">O mnie</a>
+        <a href="#uslugi" class="nav-item">Usługi</a>
+        <a href="#wycena" class="nav-item">Wycena</a>
+        <a href="#kontakt" class="nav-item">Kontakt</a>
+      </nav>
+
+      <!-- Hamburger Menu Button -->
+      <button class="menu-trigger" id="menuTrigger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu mobilne">
+    <!-- Tiny background botanical element inside menu -->
+    <svg class="botanical-float-b" style="position:absolute; top:8%; right:10%; width:160px; height:auto; opacity:0.12;" viewBox="0 0 120 120">
+      <path d="M 60,110 Q 60,70 60,40" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+      <path d="M 60,40 Q 60,10 70,5 Q 50,15 60,40 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+      <path d="M 60,70 Q 35,55 25,45 Q 40,75 60,70 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+      <path d="M 60,70 Q 85,55 95,45 Q 80,75 60,70 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+    </svg>
+    <nav class="mobile-menu-links">
+      <a href="#o-mnie" class="nav-item">O mnie</a>
+      <a href="#uslugi" class="nav-item">Usługi</a>
+      <a href="#wycena" class="nav-item">Wycena</a>
+      <a href="#kontakt" class="nav-item">Kontakt</a>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- -------------------------------------------------------------------------
+         SECTION 1: HERO
+         ------------------------------------------------------------------------- -->
+    <section class="bg-ivory hero-layout" id="home">
+      
+      <!-- BOTANICAL A (Large floating branch top-right) -->
+      <svg class="botanical-a" viewBox="0 0 400 500" aria-hidden="true">
+        <path d="M 50,450 Q 150,420 220,300 T 320,80" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+        <path d="M 320,80 C 330,50 350,40 360,20 C 340,30 310,50 320,80 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+        <path d="M 265,170 C 240,150 210,140 190,145 C 210,165 240,175 265,170 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+        <path d="M 265,170 C 295,160 320,165 340,180 C 320,195 290,195 265,170 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+        <path d="M 190,280 C 160,260 130,255 110,265 C 130,285 160,295 190,280 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+        <path d="M 190,280 C 220,270 250,280 270,300 C 250,315 220,310 190,280 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+        <path d="M 115,385 C 80,370 50,370 30,385 C 50,405 85,410 115,385 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+        <path d="M 115,385 C 145,375 180,390 195,415 C 175,425 140,415 115,385 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+      </svg>
+
+      <!-- BOTANICAL D (Small floating branch bottom-left) -->
+      <svg class="botanical-d" viewBox="0 0 500 500" aria-hidden="true">
+        <path d="M 450,450 C 350,420 280,340 220,220 C 180,140 120,80 50,50" fill="none" stroke="var(--sage)" stroke-width="0.7" />
+        <path d="M 50,50 Q 80,45 95,30 Q 75,55 50,50 Z" fill="none" stroke="var(--sage)" stroke-width="0.7" />
+        <path d="M 120,80 Q 150,105 170,115 Q 140,110 120,80 Z" fill="none" stroke="var(--sage)" stroke-width="0.7" />
+        <path d="M 120,80 Q 90,65 75,60 Q 95,80 120,80 Z" fill="none" stroke="var(--sage)" stroke-width="0.7" />
+        <path d="M 220,220 Q 255,200 280,190 Q 250,230 220,220 Z" fill="none" stroke="var(--sage)" stroke-width="0.7" />
+        <path d="M 220,220 Q 185,245 160,250 Q 190,210 220,220 Z" fill="none" stroke="var(--sage)" stroke-width="0.7" />
+        <path d="M 280,340 Q 320,320 350,305 Q 315,350 280,340 Z" fill="none" stroke="var(--sage)" stroke-width="0.7" />
+        <path d="M 280,340 Q 240,360 215,370 Q 250,330 280,340 Z" fill="none" stroke="var(--sage)" stroke-width="0.7" />
+        <path d="M 360,400 Q 405,395 440,390 Q 395,415 360,400 Z" fill="none" stroke="var(--sage)" stroke-width="0.7" />
+        <path d="M 360,400 Q 320,415 295,420 Q 330,390 360,400 Z" fill="none" stroke="var(--sage)" stroke-width="0.7" />
+      </svg>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          
+          <div class="hairline-short" style="margin: 0 0 2.5rem 0;"></div>
+
+          <!-- Elegant Display Headline -->
+          <h1 class="hero-title fade-in-element delay-200">
+            <span>Czystość,</span>
+            <span style="font-style: italic;">której pragniesz.</span>
+          </h1>
+
+          <!-- Muted Premium Copy -->
+          <p class="hero-subtext fade-in-element delay-300">
+            Profesjonalne usługi sprzątające w Elblągu — z dbałością o najmniejsze detale, przy użyciu bezpiecznych środków oraz z pełnym szacunkiem dla Twojej prywatnej przestrzeni.
+          </p>
+
+          <!-- Single Flower Ornament -->
+          <span class="ornament-leaf fade-in-element delay-300" style="margin: 2.5rem 0 0 0; text-align: left;">✿</span>
+
+          <!-- Crisp Sharp Edge CTA Box -->
+          <div class="btn-group fade-in-element delay-400">
+            <a href="tel:530364292" class="btn-outline">
+              Zadzwoń: 530 364 292
+            </a>
+            <a href="mailto:martynakostus72@gmail.com" class="btn-solid">
+              Napisz do nas
+            </a>
+          </div>
+
+          <!-- Eco-friendly Badge below options -->
+          <div class="fade-in-element delay-500">
+            <div class="eco-badge">
+              <span>Bezpieczne środki — przyjazne dla dzieci i zwierząt</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Full width thin structural rule -->
+    <div class="hairline-full"></div>
+
+    <!-- -------------------------------------------------------------------------
+         SECTION 2: O MNIE (ABOUT ME)
+         ------------------------------------------------------------------------- -->
+    <section class="bg-champagne" id="o-mnie">
+      <div class="container omnie-grid">
+        
+        <!-- Left Column: Stylized watermark overlay + framed status card -->
+        <div class="omnie-watermark fade-in-element">
+          <div class="watermark-text watermark-m">M</div>
+          <div class="watermark-text watermark-k">K</div>
+          
+        </div>
+
+        <!-- Right Column: Editorial Body Text + Fine Details Row -->
+        <div class="omnie-text-col">
+          
+          <div class="section-label fade-in-element">
+            <span>✿</span> O mnie
+          </div>
+
+          <h2 class="section-headline fade-in-element delay-100" style="font-style: italic;">
+            Każde zlecenie traktuję jak własny dom.
+          </h2>
+
+          <p class="body-text fade-in-element delay-200">
+            Jestem Martyna — założycielka i serce firmy sprzątającej w Elblągu. Wychodzę z założenia, że czystość to nie tylko brak kurzu, ale przede wszystkim harmonia i dobre samopoczucie. Oferuję w pełni profesjonalne sprzątanie, wkładając w każde zadanie maksimum zaangażowania i dbałości o ułamki milimetrów. Używam wyłącznie bezpiecznych, starannie wyselekcjonowanych środków czyszczących, nieszkodliwych dla zdrowia dzieci i zwierząt domowych. Wyróżnia mnie pełna elastyczność, ekspresowe terminy oraz głęboko indywidualne podejście do powierzonej mi przestrzeni.
+          </p>
+
+          <!-- Fine Bottom-Line Feature Matrix -->
+          <div class="feature-list">
+            
+            <div class="feature-row fade-in-element delay-300">
+              <span class="feature-num">01</span>
+              <div class="feature-content">
+                <h4>Bezpieczne i ekologiczne środki</h4>
+                <p>Używam preparatów w pełni bezpiecznych dla dzieci, alergików oraz zwierząt domowych.</p>
+              </div>
+            </div>
+
+            <div class="feature-row fade-in-element delay-400">
+              <span class="feature-num">02</span>
+              <div class="feature-content">
+                <h4>Szybkie i elastyczne terminy</h4>
+                <p>Terminarz dopasujemy bezpośrednio pod Ciebie. Działamy sprawnie, bez zbędnych opóźnień.</p>
+              </div>
+            </div>
+
+            <div class="feature-row fade-in-element delay-500">
+              <span class="feature-num">03</span>
+              <div class="feature-content">
+                <h4>Stała lub jednorazowa pomoc</h4>
+                <p>Sprzątamy cyklicznie (abonament) bądź jednorazowo (np. po przeprowadzce, remontach).</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Structural rule with small ornament -->
+    <div class="hairline-full"></div>
+    <span class="ornament-leaf" style="margin: -10px 0 -13px 0; background: var(--ivory); position: relative; z-index: 10; width: 40px; margin-left: auto; margin-right: auto;">✿</span>
+
+    <!-- -------------------------------------------------------------------------
+         SECTION 3: USŁUGI (SERVICES WITH DOT GRID)
+         ------------------------------------------------------------------------- -->
+    <section class="bg-ivory dot-grid" id="uslugi">
+      <div class="container">
+        
+        <!-- Standard Header Grid -->
+        <div class="services-header fade-in-element">
+          <div class="section-label" style="justify-content: center;">
+            <span>✿</span> Usługi
+          </div>
+          <h2>Czym się zajmuję</h2>
+          <p>Każda usługa wykonana z należytą starannością.</p>
+        </div>
+
+        <!-- Service Row Items List -->
+        <div class="services-list">
+          
+          <!-- Service 01 -->
+          <div class="service-item fade-in-element delay-100">
+            <div class="service-num-wrapper">
+              <span class="service-indicator"></span>
+              <span class="service-num">01</span>
+            </div>
+            <div class="service-main">
+              <h3>Sprzątanie jednorazowe i stałe</h3>
+              <p>Elastyczna forma stałego abonamentu lub czyszczenie doraźne mieszkań, domów i biur.</p>
+            </div>
+            <div class="service-botanical">
+              <!-- Inline single leaf SVG indicator -->
+              <svg class="botanical-c" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M 12,32 C 12,32 15,18 24,14 C 32,10 35,7 35,7 C 35,7 32,12 25,18 C 17,25 12,32 12,32 Z" fill="none" stroke="currentColor" stroke-width="0.8" />
+                <path d="M 12,32 L 27,17" stroke="currentColor" stroke-width="0.6" stroke-dasharray="1 1" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Service 02 -->
+          <div class="service-item fade-in-element delay-150">
+            <div class="service-num-wrapper">
+              <span class="service-indicator"></span>
+              <span class="service-num">02</span>
+            </div>
+            <div class="service-main">
+              <h3>Plany relokacyjne (wyprowadzki &amp; wprowadzki)</h3>
+              <p>Precyzyjne przygotowanie nieruchomości pod nowych lokatorów, usunięcie śladów użytkowania.</p>
+            </div>
+            <div class="service-botanical">
+              <svg class="botanical-c" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M 12,32 C 12,32 15,18 24,14 C 32,10 35,7 35,7 C 35,7 32,12 25,18 C 17,25 12,32 12,32 Z" fill="none" stroke="currentColor" stroke-width="0.8" />
+                <path d="M 12,32 L 27,17" stroke="currentColor" stroke-width="0.6" stroke-dasharray="1 1" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Service 03 -->
+          <div class="service-item fade-in-element delay-200">
+            <div class="service-num-wrapper">
+              <span class="service-indicator"></span>
+              <span class="service-num">03</span>
+            </div>
+            <div class="service-main">
+              <h3>Kryształowe mycie okien i witryn</h3>
+              <p>Szyby o nieskazitelnej przejrzystości bez najmniejszych smug. Dokładne mycie ram i uszczelek.</p>
+            </div>
+            <div class="service-botanical">
+              <svg class="botanical-c" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M 12,32 C 12,32 15,18 24,14 C 32,10 35,7 35,7 C 35,7 32,12 25,18 C 17,25 12,32 12,32 Z" fill="none" stroke="currentColor" stroke-width="0.8" />
+                <path d="M 12,32 L 27,17" stroke="currentColor" stroke-width="0.6" stroke-dasharray="1 1" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Service 04 -->
+          <div class="service-item fade-in-element delay-250">
+            <div class="service-num-wrapper">
+              <span class="service-indicator"></span>
+              <span class="service-num">04</span>
+            </div>
+            <div class="service-main">
+              <h3>Głęboka higienizacja kuchni i łazienek</h3>
+              <p>Bardzo szczegółowe usuwanie uporczywego kamienia, tłuszczu oraz osadów. Docieramy w najmniejsze szczeliny.</p>
+            </div>
+            <div class="service-botanical">
+              <svg class="botanical-c" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M 12,32 C 12,32 15,18 24,14 C 32,10 35,7 35,7 C 35,7 32,12 25,18 C 17,25 12,32 12,32 Z" fill="none" stroke="currentColor" stroke-width="0.8" />
+                <path d="M 12,32 L 27,17" stroke="currentColor" stroke-width="0.6" stroke-dasharray="1 1" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Service 05 -->
+          <div class="service-item fade-in-element delay-300">
+            <div class="service-num-wrapper">
+              <span class="service-indicator"></span>
+              <span class="service-num">05</span>
+            </div>
+            <div class="service-main">
+              <h3>Sprzątanie z bezpiecznymi środkami</h3>
+              <p>Możliwość realizacji całego procesu z użyciem wyłącznie ekologicznych i dedykowanych środków zdrowotnych.</p>
+            </div>
+            <div class="service-botanical">
+              <svg class="botanical-c" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M 12,32 C 12,32 15,18 24,14 C 32,10 35,7 35,7 C 35,7 32,12 25,18 C 17,25 12,32 12,32 Z" fill="none" stroke="currentColor" stroke-width="0.8" />
+                <path d="M 12,32 L 27,17" stroke="currentColor" stroke-width="0.6" stroke-dasharray="1 1" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Service 06 -->
+          <div class="service-item fade-in-element delay-350">
+            <div class="service-num-wrapper">
+              <span class="service-indicator"></span>
+              <span class="service-num">06</span>
+            </div>
+            <div class="service-main">
+              <h3>Ekspresowy czas realizacji</h3>
+              <p>Skrócony termin oczekiwania na usługi. Dostosujemy datę i godzinę pod Twój dynamiczny harmonogram.</p>
+            </div>
+            <div class="service-botanical">
+              <svg class="botanical-c" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M 12,32 C 12,32 15,18 24,14 C 32,10 35,7 35,7 C 35,7 32,12 25,18 C 17,25 12,32 12,32 Z" fill="none" stroke="currentColor" stroke-width="0.8" />
+                <path d="M 12,32 L 27,17" stroke="currentColor" stroke-width="0.6" stroke-dasharray="1 1" />
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="services-badge-wrapper fade-in-element delay-300">
+          <div class="eco-badge">
+            <span>Wszystkie usługi realizowane z użyciem środków w 100% bezpiecznych dla rodziny</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Structural rule with small ornament -->
+    <div class="hairline-full"></div>
+    <span class="ornament-leaf" style="margin: -10px 0 -13px 0; background: var(--champagne); position: relative; z-index: 10; width: 40px; margin-left: auto; margin-right: auto;">✿</span>
+
+    <!-- -------------------------------------------------------------------------
+         SECTION 4: CENNIK / WYCENA (INDIVIDUAL PRICING)
+         ------------------------------------------------------------------------- -->
+    <section class="bg-champagne" id="wycena">
+      <!-- Faint aesthetic botanical backdrop specifically for this block -->
+      <svg class="botanical-float-b" style="position:absolute; bottom:5%; right:12%; width:190px; height:auto; opacity:0.06;" viewBox="0 0 120 120">
+        <path d="M 60,110 Q 60,70 60,40" fill="none" stroke="var(--sage)" stroke-width="1" />
+        <path d="M 60,40 Q 60,10 70,5 Q 50,15 60,40 Z" fill="none" stroke="var(--sage)" stroke-width="1" />
+        <path d="M 60,70 Q 35,55 25,45 Q 40,75 60,70 Z" fill="none" stroke="var(--sage)" stroke-width="1" />
+        <path d="M 60,70 Q 85,55 95,45 Q 80,75 60,70 Z" fill="none" stroke="var(--sage)" stroke-width="1" />
+      </svg>
+
+      <div class="container">
+        <div class="pricing-teaser">
+          
+          <div class="section-label fade-in-element">
+            <span>✿</span> Wyjątkowy standard
+          </div>
+
+          <h2 class="fade-in-element delay-100" style="font-style: italic;">Indywidualna wycena</h2>
+          
+          <p class="teaser-text fade-in-element delay-200">
+            Każda przestrzeń ma swój niepowtarzalny charakter — dlatego ceny usług kalkuluję w pełni indywidualnie. Skontaktuj się ze mną telefonicznie, opisz krótko metraż oraz wymagania, a błyskawicznie przygotuję bezpłatną, niezobowiązującą wycenę dostosowaną do Twojego budżetu.
+          </p>
+
+          <div class="hairline-short"></div>
+
+          <!-- Phone display center matrix -->
+          <div class="pricing-contact-channels fade-in-element delay-300">
+            
+            <div class="channel-item">
+              <span class="channel-title">Martyna (Główny)</span>
+              <a href="tel:530364292" class="channel-value-tel">530 364 292</a>
+            </div>
+
+            <div class="channel-item">
+              <span class="channel-title text-muted">Kontakt Dodatkowy</span>
+              <a href="tel:576203690" class="channel-value-tel">576 203 690</a>
+            </div>
+
+            <div class="channel-item">
+              <span class="channel-title">Napisz na e-mail</span>
+              <a href="mailto:martynakostus72@gmail.com" class="channel-value-mail">martynakostus72@gmail.com</a>
+            </div>
+
+          </div>
+
+          <!-- Wide explicit action trigger -->
+          <div class="fade-in-element delay-400">
+            <a href="tel:530364292" class="btn-outline-dark">
+              Zapytaj o bezpłatną wycenę
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Structural rule with small ornament -->
+    <div class="hairline-full"></div>
+
+    <!-- -------------------------------------------------------------------------
+         SECTION 5: KONTAKT (VELVET CHARCOAL DARK AREA)
+         ------------------------------------------------------------------------- -->
+    <section class="bg-charcoal velvet-noise" id="kontakt">
+      
+      <!-- Serene background branch inside contact card -->
+      <svg class="botanical-contact" viewBox="0 0 400 500" aria-hidden="true">
+        <path d="M 50,450 Q 150,420 220,300 T 320,80" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+        <path d="M 320,80 C 330,50 350,40 360,20 C 340,30 310,50 320,80 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+        <path d="M 265,170 C 240,150 210,140 190,145 C 210,165 240,175 265,170 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+        <path d="M 265,170 C 295,160 320,165 340,180 C 320,195 290,195 265,170 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+        <path d="M 190,280 C 160,260 130,255 110,265 C 130,285 160,295 190,280 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+        <path d="M 190,280 C 220,270 250,280 270,300 C 250,315 220,310 190,280 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+        <path d="M 115,385 C 80,370 50,370 30,385 C 50,405 85,410 115,385 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+        <path d="M 115,385 C 145,375 180,390 195,415 C 175,425 140,415 115,385 Z" fill="none" stroke="var(--sage)" stroke-width="0.8" />
+      </svg>
+
+      <div class="container contact-grid">
+        
+        <!-- Left details panel -->
+        <div class="contact-info">
+          
+          <div class="section-label fade-in-element" style="color: var(--gold);">
+            <span>✿</span> Kontakt
+          </div>
+
+          <h2 class="section-headline fade-in-element delay-100" style="font-style: italic;">Porozmawiajmy</h2>
+          <p class="subtext fade-in-element delay-200">Szybki kontakt — natychmiastowa deklaracja terminów.</p>
+
+          <div class="contact-details-list">
+            
+            <div class="detail-item fade-in-element delay-300">
+              <span class="detail-label">Zadzwoń bezpośrednio (Główny)</span>
+              <a href="tel:530364292" class="phone-highlight-1">530 364 292</a>
+            </div>
+
+            <div class="detail-item fade-in-element delay-350">
+              <span class="detail-label">Drugi numer kontaktowy</span>
+              <a href="tel:576203690" class="phone-highlight-2">576 203 690</a>
+            </div>
+
+            <div class="detail-item fade-in-element delay-400">
+              <span class="detail-label">Adres e-mail</span>
+              <a href="mailto:martynakostus72@gmail.com" class="mail-value">martynakostus72@gmail.com</a>
+            </div>
+
+            <div class="detail-item fade-in-element delay-450">
+              <span class="detail-label">Siedziba i lokalizacja</span>
+              <span class="address-value">ul. Adama Mickiewicza 35, 82-300 Elbląg, Polska</span>
+            </div>
+
+          </div>
+
+          <!-- Facebook Messenger Premium button link with SVG icon -->
+          <div class="fade-in-element delay-500">
+            <a href="https://www.facebook.com/profile.php?id=61578524110401" target="_blank" rel="noopener noreferrer" class="btn-facebook" aria-label="MK Firma Sprzątająca profil na Facebooku">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+              </svg>
+              Facebook — MK Firma Sprzątająca
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Right scheduling panel and inline map -->
+        <div class="contact-panels">
+          
+          <div class="framed-summary-box fade-in-element">
+            <h3>Godziny kontaktu</h3>
+            <ul>
+              <li>
+                <span>—</span>
+                <span>Możliwy całodobowy kontakt w wiadomości prywatnej</span>
+              </li>
+              <li>
+                <span>—</span>
+                <span>Szybka deklaracja wolnych terminów bez formalności</span>
+              </li>
+              <li>
+                <span>—</span>
+                <span>Wycena przygotowywana bezpłatnie i bez zobowiązań</span>
+              </li>
+            </ul>
+            <div class="hairline-short" style="margin: 2rem 0 1rem 0; width: 60px;"></div>
+            <p class="city-signature">Elbląg, Pasłęk, Tolkmicko i okolice</p>
+          </div>
+
+          <!-- Centered map element matching exact style requirements -->
+          <div class="map-wrapper fade-in-element delay-200">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2345.186638061226!2d19.4019114!3d54.1601235!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46fd18b14aeb1f4f%3A0xf6de3018e69d9ea!2sAdama%20Mickiewicza%2035%2C%2082-310%20Elbl%C4%85g%2C%20Poland!5e0!3m2!1spl!2spl!4v1718783451234!5m2!1spl!2spl"
+              class="map-frame" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Siedziba firmy Martyna Kostus, Mickiewicza 35 Elbląg">
+            </iframe>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- -------------------------------------------------------------------------
+       FOOTER
+       ------------------------------------------------------------------------- -->
+  <footer class="bg-charcoal-deep velvet-noise text-center">
+    <div class="container footer-content">
+      
+      <!-- Monogram container medium version -->
+      <div class="footer-monogram-container">
+        <span class="oval-letters" style="font-size: 3rem; color: var(--gold);">
+          M<span class="oval-divider" style="height: 35px; background-color: rgba(201, 168, 76, 0.35);"></span>K
+        </span>
+      </div>
+
+      <div class="footer-links">
+        <span>Elbląg</span> &nbsp;·&nbsp; 
+        <a href="tel:530364292" style="color: inherit; border-bottom: 1px solid transparent;">530 364 292</a> &nbsp;·&nbsp; 
+        <a href="mailto:martynakostus72@gmail.com" style="color: inherit;">martynakostus72@gmail.com</a>
+      </div>
+
+      <a href="https://www.facebook.com/profile.php?id=61578524110401" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="MK Firma Sprzątająca profil na Facebooku">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: -2px;">
+          <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+        </svg>
+        Śledź nas na Facebooku
+      </a>
+
+      <!-- Small leaf branch micro-ornament directly above disclaimer -->
+      <div class="footer-ornament">
+        <svg class="botanical-c" style="width: 16px; height: 16px; opacity: 0.5; color: var(--gold);" viewBox="0 0 40 40">
+          <path d="M 12,32 C 12,32 15,18 24,14 C 32,10 35,7 35,7 C 35,7 32,12 25,18 C 17,25 12,32 12,32 Z" fill="none" stroke="currentColor" stroke-width="1" />
+          <path d="M 12,32 L 27,17" stroke="currentColor" stroke-width="0.8" stroke-dasharray="1 1" />
+        </svg>
+      </div>
+
+      <div class="hairline-short" style="width: 80px; margin: 0 auto 2.5rem auto; background-color: rgba(201, 168, 76, 0.18);"></div>
+
+      <div class="footer-copyright">
+        &copy; 2026 MK Firma Sprzątająca | Elbląg — Wszelkie prawa zastrzeżone.
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- -------------------------------------------------------------------------
+       VANILLA EMBEDDED JAVASCRIPT
+       ------------------------------------------------------------------------- -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      /* ==========================================
+         1. SCROLL SENSITIVE HEADER SHADOW
+         ========================================== */
+      const header = document.getElementById('header');
+      const handleScroll = () => {
+        if (window.scrollY > 20) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      };
+      
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll(); // Initial invocation on load
+
+      /* ==========================================
+         2. MOBILE FULLSCREEN MENU CORE LOGIC
+         ========================================== */
+      const menuTrigger = document.getElementById('menuTrigger');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileLinks = mobileMenu.querySelectorAll('.nav-item');
+
+      const toggleMenu = () => {
+        const isCurrentlyExpanded = menuTrigger.getAttribute('aria-expanded') === 'true';
+        
+        menuTrigger.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+        menuTrigger.setAttribute('aria-expanded', !isCurrentlyExpanded);
+        
+        // Prevent background page body scroll while mobile menu overlay is active
+        if (!isCurrentlyExpanded) {
+          document.body.style.overflow = 'hidden';
+        } else {
+          document.body.style.overflow = '';
+        }
+      };
+
+      menuTrigger.addEventListener('click', toggleMenu);
+
+      // Closes menu overlay when links are activated (scrolling happens behind)
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (mobileMenu.classList.contains('active')) {
+            toggleMenu();
+          }
+        });
+      });
+
+      /* ==========================================
+         3. SLOW ARISTOCRATIC SCROLL FADE-IN (INTERSECTION OBSERVER)
+         ========================================== */
+      const fadeElements = document.querySelectorAll('.fade-in-element');
+      
+      const fadeObserverOptions = {
+        root: null, // Relative to viewport bounding boxes
+        threshold: 0.08, // Fire immediately when 8% element becomes visible
+        rootMargin: '0px 0px -40px 0px' // Offset trigger point slightly for elegant delay
+      };
+
+      const fadeObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            // Unobserve immediately — elements persist in elegance once loaded
+            observer.unobserve(entry.target);
+          }
+        });
+      }, fadeObserverOptions);
+
+      fadeElements.forEach(element => {
+        fadeObserver.observe(element);
+      });
+
+    });
+  </script>
+</body>
+</html>

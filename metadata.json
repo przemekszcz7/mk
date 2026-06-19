@@ -1,0 +1,6 @@
+{
+  "name": "MK Firma Sprzątająca",
+  "description": "Profesjonalne usługi sprzątania z dbałością o detale, bezpiecznymi środkami i szacunkiem do Twojej przestrzeni w Elblągu i okolicach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
